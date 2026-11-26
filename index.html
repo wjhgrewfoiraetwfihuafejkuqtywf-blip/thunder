@@ -75,6 +75,19 @@
     </section>
     <footer><span>ϟ THUNDER</span><span>Made for the love of the game.</span><span>Take a break. Touch grass. Return stronger.</span></footer>
   </main>
+  <div class="game-player" id="gamePlayer" aria-hidden="true">
+    <div class="game-player-bar">
+      <div><span class="player-bolt">ϟ</span><strong id="playingTitle">NOW PLAYING</strong></div>
+      <div class="player-controls">
+        <a id="openGameTab" class="ghost-btn" href="#" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+        <button class="close-player" id="closeGamePlayer" aria-label="Close game">✕</button>
+      </div>
+    </div>
+    <div class="game-frame-wrap">
+      <iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="embed-help" id="embedHelp"><b>This game won't allow embedding.</b><span>Some game websites block being displayed inside another website. Try the new-tab button instead.</span></div>
+    </div>
+  </div>
   <div class="toast" id="toast"></div>
   <script src="app.js"></script>
 </body>

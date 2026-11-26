@@ -23,3 +23,5 @@ A static gaming hub starter built with HTML, CSS, and vanilla JavaScript.
 - The web search page is a search launcher, not a proxy. A real proxy needs a separately hosted backend, careful privacy/security controls, and compliance with applicable rules.
 - EmulatorJS is loaded from its public CDN. Use only ROMs you own or are legally authorized to use. THUNDER does not provide ROMs.
 - SoundCloud controls whether a track can be embedded.
+
+Game player update: Play buttons now open games in an in-site iframe overlay. Some publishers block iframe embedding; those games may refuse to load and must be opened in a new tab using the provided link.

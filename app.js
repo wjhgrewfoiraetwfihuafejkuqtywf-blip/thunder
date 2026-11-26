@@ -30,7 +30,28 @@ let activeFilter="All", favorites=JSON.parse(localStorage.getItem("thunder-favs"
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
 function setTheme(name){const c=colors[name]||colors.red;document.documentElement.style.setProperty("--accent",c[0]);document.documentElement.style.setProperty("--accent-rgb",c[1]);localStorage.setItem("thunder-theme",name);$$(".swatch").forEach(b=>b.classList.toggle("selected",b.dataset.color===name))}
-function renderCards(target,list){const el=$(target);el.innerHTML="";list.forEach(g=>{const [name,cat,emoji,bg,url]=g;const saved=favorites.includes(name);const card=document.createElement("article");card.className="game-card";card.innerHTML=`<div class="game-cover" style="background:linear-gradient(135deg,${bg},#17171e)"><span>${emoji}</span></div><div class="game-info"><h3>${name}</h3><div class="game-meta"><span>${cat}</span><span>THUNDER PICK</span></div><div class="game-actions"><button class="play-btn">Play now ↗</button><button class="fav-btn ${saved?"saved":""}" title="Favorite">${saved?"♥":"♡"}</button></div></div>`;card.querySelector(".play-btn").addEventListener("click",()=>{window.open(url,"_blank","noopener,noreferrer");toast(`Opening ${name}...`)});card.querySelector(".fav-btn").addEventListener("click",()=>{if(favorites.includes(name))favorites=favorites.filter(x=>x!==name);else favorites.push(name);localStorage.setItem("thunder-favs",JSON.stringify(favorites));renderCards("#allGames",filteredGames());renderCards("#featuredGames",games.slice(0,4));renderFavorites();toast(favorites.includes(name)?"Added to favorites":"Removed from favorites")});el.appendChild(card)})}
+function openGame(name,url){
+  $("#playingTitle").textContent=name.toUpperCase();
+  $("#openGameTab").href=url;
+  $("#embedHelp").style.display="none";
+  $("#gameFrame").src=url;
+  $("#gamePlayer").classList.add("open");
+  $("#gamePlayer").setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  clearTimeout(window.thunderEmbedTimer);
+  window.thunderEmbedTimer=setTimeout(()=>{$("#embedHelp").style.display="block"},9000);
+}
+function closeGame(){
+  $("#gamePlayer").classList.remove("open");
+  $("#gamePlayer").setAttribute("aria-hidden","true");
+  $("#gameFrame").src="about:blank";
+  $("#embedHelp").style.display="none";
+  document.body.style.overflow="";
+  clearTimeout(window.thunderEmbedTimer);
+}
+$("#closeGamePlayer").addEventListener("click",closeGame);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGame()});
+function renderCards(target,list){const el=$(target);el.innerHTML="";list.forEach(g=>{const [name,cat,emoji,bg,url]=g;const saved=favorites.includes(name);const card=document.createElement("article");card.className="game-card";card.innerHTML=`<div class="game-cover" style="background:linear-gradient(135deg,${bg},#17171e)"><span>${emoji}</span></div><div class="game-info"><h3>${name}</h3><div class="game-meta"><span>${cat}</span><span>THUNDER PICK</span></div><div class="game-actions"><button class="play-btn">Play now ↗</button><button class="fav-btn ${saved?"saved":""}" title="Favorite">${saved?"♥":"♡"}</button></div></div>`;card.querySelector(".play-btn").addEventListener("click",()=>{openGame(name,url)});card.querySelector(".fav-btn").addEventListener("click",()=>{if(favorites.includes(name))favorites=favorites.filter(x=>x!==name);else favorites.push(name);localStorage.setItem("thunder-favs",JSON.stringify(favorites));renderCards("#allGames",filteredGames());renderCards("#featuredGames",games.slice(0,4));renderFavorites();toast(favorites.includes(name)?"Added to favorites":"Removed from favorites")});el.appendChild(card)})}
 function filteredGames(){const q=$("#gameSearch").value.toLowerCase();return games.filter(g=>(activeFilter==="All"||g[1]===activeFilter)&&g[0].toLowerCase().includes(q))}
 function renderFavorites(){const list=games.filter(g=>favorites.includes(g[0]));renderCards("#favoriteGames",list);$("#emptyFavorites").style.display=list.length?"none":"block"}
 function go(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#crumb").innerHTML=`THUNDER <span>/</span> ${page.toUpperCase()}`;if(page==="favorites")renderFavorites();window.scrollTo({top:0,behavior:"smooth"})}
