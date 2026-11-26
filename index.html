@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <title>THUNDER — Play something</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="boot" id="boot"><div class="boot-mark">⚡</div><div class="boot-name">THUNDER</div><div class="boot-line"></div><p id="bootText">Waking up the pixels...</p></div>
+  <aside class="sidebar">
+    <a class="brand" href="#" data-page="home"><span class="brand-icon">ϟ</span><span>THUNDER</span></a>
+    <div class="side-label">MENU</div>
+    <button class="nav active" data-page="home"><span>⌂</span> Home</button>
+    <button class="nav" data-page="games"><span>▦</span> Games <i>NEW</i></button>
+    <button class="nav" data-page="music"><span>♫</span> Music</button>
+    <button class="nav" data-page="emulator"><span>▣</span> Emulator</button>
+    <button class="nav" data-page="search"><span>⌕</span> Web search</button>
+    <div class="side-label side-label-lower">YOUR SPACE</div>
+    <button class="nav" data-page="favorites"><span>♡</span> Favorites</button>
+    <button class="nav" data-page="settings"><span>⚙</span> Customize</button>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span>All systems normal</span><small>v1.0</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand">ϟ THUNDER</div>
+      <div class="crumb" id="crumb">HOME <span>/</span> DASHBOARD</div>
+      <div class="top-actions"><span class="clock" id="clock"></span><button class="icon-btn" id="quickTheme" title="Change accent">◐</button><div class="avatar">T</div></div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> THE ARCADE IS OPEN</div><h1>Less scrolling.<br><em>More playing.</em></h1><p>Your corner of the internet for games, music, and whatever else.</p><div class="hero-buttons"><button class="primary-btn" data-goto="games">Explore games <span>↗</span></button><button class="ghost-btn" data-goto="music">Open music</button></div></div>
+        <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="bolt">ϟ</div><div class="art-caption">POWERED BY<br><b>GOOD VIBES</b></div></div>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">PICK YOUR POISON</div><h2>Jump back in</h2></div><button class="text-btn" data-goto="games">All games ↗</button></div>
+      <div class="game-grid home-grid" id="featuredGames"></div>
+      <div class="home-bottom">
+        <div class="music-promo"><div class="promo-icon">♫</div><div><div class="eyebrow">SOUNDTRACK YOUR SESSION</div><h3>Set the mood.</h3><p>Bring your SoundCloud tracks into the arcade.</p><button class="text-btn" data-goto="music">Open music player ↗</button></div></div>
+        <div class="search-promo"><div class="promo-icon">⌕</div><div><div class="eyebrow">NEED TO LOOK SOMETHING UP?</div><h3>Go explore.</h3><p>Search the web without leaving your dashboard.</p><button class="text-btn" data-goto="search">Open search ↗</button></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-games">
+      <div class="page-heading"><div class="eyebrow">THE GOOD STUFF</div><h1>Game library<span class="accent-dot">.</span></h1><p>Find something to play. No decision paralysis. Okay, maybe a little.</p></div>
+      <div class="game-tools"><input id="gameSearch" class="search-input" placeholder="⌕  Search games..." autocomplete="off"><div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Arcade">Arcade</button><button class="filter" data-filter="Puzzle">Puzzle</button><button class="filter" data-filter="Action">Action</button><button class="filter" data-filter="Sports">Sports</button><button class="filter" data-filter="Classic">Classic</button></div></div>
+      <div class="game-grid" id="allGames"></div>
+      <p class="fineprint">Some games open on their publisher's website. Availability and embedding depend on that site's settings.</p>
+    </section>
+
+    <section class="page" id="page-music">
+      <div class="page-heading"><div class="eyebrow">THE AUX IS YOURS</div><h1>Music room<span class="accent-dot">.</span></h1><p>Paste a SoundCloud track, playlist, or profile link to load it here.</p></div>
+      <div class="music-layout"><div class="panel player-panel"><div class="panel-title"><span class="tiny-icon">♫</span> SOUNDCLOUD PLAYER <span class="live-tag">EMBED</span></div><div class="soundcloud-input"><input id="soundcloudUrl" class="search-input" placeholder="https://soundcloud.com/artist/track"><button class="primary-btn" id="loadSoundcloud">Load track</button></div><div class="player-placeholder" id="scPlaceholder"><div class="big-note">♫</div><h3>Your music goes here.</h3><p>Drop in a SoundCloud URL above and press load.</p></div><iframe id="soundcloudFrame" title="SoundCloud player" allow="autoplay" scrolling="no" frameborder="no" allowfullscreen></iframe></div><div class="panel music-side"><div class="eyebrow">QUICK NOTE</div><h3>Keep the vibes going.</h3><p>SoundCloud controls playback and availability. Some tracks may not allow embedding.</p><div class="music-wave">▂ ▅ ▃ ▆ ▄ ▇ ▂ ▅ ▃ ▆</div></div></div>
+    </section>
+
+    <section class="page" id="page-emulator">
+      <div class="page-heading"><div class="eyebrow">OLD SCHOOL MODE</div><h1>Emulator lab<span class="accent-dot">.</span></h1><p>Run compatible games from files you own or are authorized to use.</p></div>
+      <div class="panel emulator-panel"><div class="panel-title"><span class="tiny-icon">▣</span> EMULATORJS</div><div class="emulator-controls"><label class="field-label">SYSTEM / CORE<select id="emuCore"><option value="nes">Nintendo (NES)</option><option value="snes">Super Nintendo</option><option value="gba">Game Boy Advance</option><option value="gb">Game Boy</option><option value="segaMD">Sega Genesis</option><option value="psx">PlayStation</option></select></label><label class="file-pick">Choose game file<input type="file" id="romFile" hidden></label><span id="romName" class="muted">No game selected</span></div><div id="emulator" class="emulator-screen"><div class="emu-placeholder"><div class="emu-symbol">ϟ</div><h3>Ready when you are.</h3><p>Select a system, then load a compatible game file.</p></div></div><p class="fineprint">EmulatorJS loads from its public CDN. ROM files are selected locally in your browser and are not uploaded to THUNDER. Use only files you have the legal right to play.</p></div>
+    </section>
+
+    <section class="page" id="page-search">
+      <div class="page-heading"><div class="eyebrow">THE WIDER INTERNET</div><h1>Web search<span class="accent-dot">.</span></h1><p>Look something up. Results open in a new tab.</p></div>
+      <div class="panel web-search-panel"><div class="search-big">⌕</div><form id="webSearchForm"><input id="webQuery" class="search-input" placeholder="What are we looking for?" autocomplete="off"><button class="primary-btn">Search web ↗</button></form><div class="search-engines"><span>SEARCH WITH</span><label><input type="radio" name="engine" value="bing" checked> Bing</label><label><input type="radio" name="engine" value="google"> Google</label><label><input type="radio" name="engine" value="duckduckgo"> DuckDuckGo</label></div><div class="notice"><b>Heads up:</b> This is a search launcher, not a proxy. A real web proxy needs a separately hosted server and can expose users to privacy and security risks.</div></div>
+    </section>
+
+    <section class="page" id="page-favorites">
+      <div class="page-heading"><div class="eyebrow">YOUR PERSONAL SHORTLIST</div><h1>Favorites<span class="accent-dot">.</span></h1><p>Games you gave the little heart to.</p></div><div class="game-grid" id="favoriteGames"></div><p class="empty-state" id="emptyFavorites">Nothing saved yet. Go find your next obsession.</p>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-heading"><div class="eyebrow">MAKE IT YOURS</div><h1>Customize<span class="accent-dot">.</span></h1><p>Pick a color. Make yourself at home.</p></div>
+      <div class="panel settings-panel"><div><h3>Accent color</h3><p>Choose the energy for your dashboard.</p></div><div class="swatches"><button class="swatch red" data-color="red" aria-label="Red"></button><button class="swatch purple" data-color="purple" aria-label="Purple"></button><button class="swatch green" data-color="green" aria-label="Green"></button><button class="swatch blue" data-color="blue" aria-label="Blue"></button><button class="swatch orange" data-color="orange" aria-label="Orange"></button><button class="swatch pink" data-color="pink" aria-label="Pink"></button></div><div class="setting-divider"></div><div class="setting-row"><div><h3>Reduced motion</h3><p>Turn down the animations.</p></div><label class="switch"><input type="checkbox" id="reducedMotion"><span></span></label></div><div class="setting-row"><div><h3>Reset settings</h3><p>Back to the original THUNDER look.</p></div><button class="ghost-btn" id="resetSettings">Reset</button></div></div>
+    </section>
+    <footer><span>ϟ THUNDER</span><span>Made for the love of the game.</span><span>Take a break. Touch grass. Return stronger.</span></footer>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
