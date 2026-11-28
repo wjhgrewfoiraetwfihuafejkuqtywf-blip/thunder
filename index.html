@@ -25,21 +25,26 @@
 
   <main class="main">
     <header class="topbar">
-      <div class="mobile-brand">ϟ THUNDER</div>
-      <div class="crumb" id="crumb">HOME <span>/</span> DASHBOARD</div>
-      <div class="top-actions"><span class="clock" id="clock"></span><button class="icon-btn" id="quickTheme" title="Change accent">◐</button><div class="avatar">T</div></div>
+      <div class="mobile-brand"><span class="brand-prompt">&gt;_</span> THUNDER</div>
+      <div class="crumb" id="crumb">ARCADE <span>/</span> HOME</div>
+      <div class="top-actions"><button class="icon-btn" id="quickTheme" title="Change accent">◉</button><button class="icon-btn" data-page="settings" title="Settings">⚙</button></div>
     </header>
 
     <section class="page active" id="page-home">
-      <div class="hero">
-        <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> THE ARCADE IS OPEN</div><h1>Less scrolling.<br><em>More playing.</em></h1><p>Your corner of the internet for games, music, and whatever else.</p><div class="hero-buttons"><button class="primary-btn" data-goto="games">Explore games <span>↗</span></button><button class="ghost-btn" data-goto="music">Open music</button></div></div>
-        <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="bolt">ϟ</div><div class="art-caption">POWERED BY<br><b>GOOD VIBES</b></div></div>
+      <div class="terminal-panel">
+        <div class="terminal-top"><span class="terminal-dot red-dot"></span><span class="terminal-dot yellow-dot"></span><span class="terminal-dot green-dot"></span><span class="terminal-label">THUNDER_SYSTEM // BOOT LOG</span></div>
+        <div class="terminal-lines"><p class="dim-line">&lt;/ SYSTEM STARTING</p><p class="green-line">&lt;/ WELCOME TO THUNDER!</p><p class="dim-line">&lt;/ LOADING YOUR ARCADE...</p><p class="red-line">&lt;/ AURA INCREASING...</p><p class="green-line">&lt;/ DONE! :)</p><p class="cursor-line">&gt; <span class="cursor"></span></p></div>
       </div>
-      <div class="section-head"><div><div class="eyebrow">PICK YOUR POISON</div><h2>Jump back in</h2></div><button class="text-btn" data-goto="games">All games ↗</button></div>
-      <div class="game-grid home-grid" id="featuredGames"></div>
-      <div class="home-bottom">
-        <div class="music-promo"><div class="promo-icon">♫</div><div><div class="eyebrow">SOUNDTRACK YOUR SESSION</div><h3>Set the mood.</h3><p>Bring your SoundCloud tracks into the arcade.</p><button class="text-btn" data-goto="music">Open music player ↗</button></div></div>
-        <div class="search-promo"><div class="promo-icon">⌕</div><div><div class="eyebrow">NEED TO LOOK SOMETHING UP?</div><h3>Go explore.</h3><p>Search the web without leaving your dashboard.</p><button class="text-btn" data-goto="search">Open search ↗</button></div></div>
+      <div class="options-heading"><h2>OPTIONS</h2><span>CHOOSE YOUR DESTINATION</span></div>
+      <div class="option-grid">
+        <button class="option-card" data-page="games"><span class="option-icon green-icon">▱</span><strong>Our Games</strong><small>Browse the THUNDER game library.</small></button>
+        <button class="option-card" data-page="music"><span class="option-icon purple-icon">♫</span><strong>Music</strong><small>Listen to SoundCloud while you play.</small></button>
+        <button class="option-card" data-page="favorites"><span class="option-icon pink-icon">♡</span><strong>Favorites</strong><small>Your personal collection of saved games.</small></button>
+        <button class="option-card" data-page="emulator"><span class="option-icon red-icon">⬡</span><strong>Emulator Lab</strong><small>Play compatible games from your own files.</small></button>
+        <button class="option-card" data-page="search"><span class="option-icon blue-icon">⌕</span><strong>Web Search</strong><small>Search the wider internet.</small></button>
+        <button class="option-card" data-page="settings"><span class="option-icon purple-icon">⚙</span><strong>Customize</strong><small>Change THUNDER's colors and settings.</small></button>
+        <button class="option-card collection-card" data-page="games"><span class="option-icon orange-icon">⬡</span><strong>Arcade Collection</strong><small>Quick picks for your next gaming session.</small></button>
+        <button class="option-card collection-card" data-page="games"><span class="option-icon cyan-icon">⬡</span><strong>Classics Collection</strong><small>Old-school favorites and timeless games.</small></button>
       </div>
     </section>
 

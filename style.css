@@ -21,3 +21,24 @@ body.reduce-motion *,body.reduce-motion *:before{animation:none!important;transi
 .embed-help b,.embed-help span{display:block}
 .embed-help b{font-size:14px;margin-bottom:9px}
 .embed-help span{font-size:11px;color:var(--muted);line-height:1.7}
+
+/* THUNDER terminal-inspired homepage refresh */
+:root{--bg:#080a0a;--panel:#17191a;--panel2:#202324;--line:#292d2d;--accent:#ff4149;--accent-rgb:255,65,73;--text:#f2f3f3;--muted:#85898d}
+body{background-color:#080a0a;background-image:radial-gradient(circle,rgba(0,225,151,.30) 1px,transparent 1.5px),radial-gradient(circle,rgba(255,55,65,.25) 1px,transparent 1.5px);background-size:31px 31px;background-position:8px 8px,23px 23px}
+.sidebar{display:none!important}
+.main{margin:0 auto;padding:0 34px;max-width:1020px;min-height:100vh}
+.topbar{height:65px;position:sticky;top:0;z-index:20;background:rgba(7,9,9,.94);backdrop-filter:blur(14px);border-bottom:1px solid #202525;margin:0 -34px;padding:0 max(34px,calc((100vw - 952px)/2));}
+.mobile-brand{display:block;font:700 17px 'DM Mono',monospace;color:#ff4149;letter-spacing:.2px}.brand-prompt{color:#00e5a0;margin-right:8px}
+.crumb{font:10px 'DM Mono';letter-spacing:1px;color:#6c7375}.crumb span{color:var(--accent);padding:0 8px}
+.top-actions{display:flex;gap:14px}.icon-btn{border:0;background:transparent;color:#aab0b1;font-size:17px;padding:8px}.icon-btn:hover{color:#00e5a0}
+.page{padding-top:30px}.page.active{animation:pageIn .28s ease}@keyframes pageIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+#page-home{padding-top:0}.terminal-panel{margin:0 auto 66px;min-height:175px;background:#030404;border:1px solid #252929;border-top:0;border-radius:0 0 10px 10px;box-shadow:0 18px 55px #0008;overflow:hidden}
+.terminal-top{height:35px;border-bottom:1px solid #171b1b;display:flex;align-items:center;gap:7px;padding:0 17px}.terminal-dot{width:7px;height:7px;border-radius:50%;background:#515858}.red-dot{background:#ff424a}.yellow-dot{background:#d9a43c}.green-dot{background:#00d995}.terminal-label{margin-left:8px;color:#60696a;font:9px 'DM Mono';letter-spacing:1.3px}
+.terminal-lines{padding:17px 20px 19px;font:12px 'DM Mono',monospace;line-height:1.8;letter-spacing:.2px}.terminal-lines p{margin:0 0 3px}.dim-line{color:#707779}.green-line{color:#00e49b;text-shadow:0 0 12px #00e49b55}.red-line{color:#ff4149;text-shadow:0 0 12px #ff414955}.cursor-line{color:#7b8585;margin-top:7px!important}.cursor{display:inline-block;width:7px;height:13px;vertical-align:-2px;background:#00e49b;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.options-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252a2a;padding-bottom:13px;margin-bottom:18px}.options-heading h2{font-size:19px;margin:0;font-weight:800}.options-heading span{font:9px 'DM Mono';letter-spacing:1px;color:#656d6e}
+.option-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:42px}.option-card{min-height:151px;text-align:left;padding:20px;border-radius:14px;border:1px solid #292d2e;background:#17191a;color:var(--text);display:flex;flex-direction:column;align-items:flex-start;transition:transform .18s,border-color .18s,background .18s}.option-card:hover{transform:translateY(-3px);border-color:#3e5550;background:#1b1f1f}.option-icon{width:41px;height:41px;border-radius:10px;border:1px solid #303536;background:#080a0a;display:grid;place-items:center;font-size:21px;margin-bottom:15px}.green-icon{color:#00e5a0}.purple-icon{color:#b56bff}.pink-icon{color:#ff5aaf}.red-icon{color:#ff4149}.blue-icon{color:#4595ff}.orange-icon{color:#ff963e}.cyan-icon{color:#00cdd0}.option-card strong{font-size:14px;margin-bottom:7px}.option-card small{font-size:11px;line-height:1.55;color:#85898d;max-width:190px}.collection-card{min-height:142px}
+.game-grid{gap:14px}.game-card{background:#17191a;border-color:#292d2e}.game-cover{height:112px}.game-info{padding:13px}.play-btn{background:rgba(var(--accent-rgb),.14)}
+footer{border-color:#252a2a}
+.boot{background:#080a0a}
+@media(max-width:760px){.main{padding:0 17px 35px}.topbar{margin:0 -17px;padding:0 17px;height:58px}.crumb{display:none}.page{padding-top:24px}.terminal-panel{margin-bottom:38px}.terminal-lines{font-size:10px}.option-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option-card{min-height:145px;padding:15px}.option-icon{width:36px;height:36px;margin-bottom:12px}.options-heading span{font-size:8px}}
+@media(max-width:390px){.option-grid{grid-template-columns:1fr}.option-card{min-height:125px}}

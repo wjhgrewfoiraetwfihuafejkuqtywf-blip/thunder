@@ -55,7 +55,7 @@ function renderCards(target,list){const el=$(target);el.innerHTML="";list.forEac
 function filteredGames(){const q=$("#gameSearch").value.toLowerCase();return games.filter(g=>(activeFilter==="All"||g[1]===activeFilter)&&g[0].toLowerCase().includes(q))}
 function renderFavorites(){const list=games.filter(g=>favorites.includes(g[0]));renderCards("#favoriteGames",list);$("#emptyFavorites").style.display=list.length?"none":"block"}
 function go(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#crumb").innerHTML=`THUNDER <span>/</span> ${page.toUpperCase()}`;if(page==="favorites")renderFavorites();window.scrollTo({top:0,behavior:"smooth"})}
-$$(".nav").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+$$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.goto)));
 $$(".brand").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();go("home")}));
 $("#gameSearch").addEventListener("input",()=>renderCards("#allGames",filteredGames()));
@@ -70,7 +70,7 @@ let romUrl=null;
 $("#romFile").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;if(romUrl)URL.revokeObjectURL(romUrl);romUrl=URL.createObjectURL(file);$("#romName").textContent=file.name;$("#emulator").innerHTML='<div class="emu-placeholder"><div class="emu-symbol">ϟ</div><h3>Loading your game...</h3><p>One sec. The pixels are stretching.</p></div>';const core=$("#emuCore").value;window.EJS_player="#emulator";window.EJS_core=core;window.EJS_gameUrl=romUrl;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";const script=document.createElement("script");script.src="https://cdn.emulatorjs.org/stable/data/loader.js";script.onload=()=>toast("Emulator loaded.");script.onerror=()=>{toast("Emulator couldn't load. Try another compatible file.");$("#emulator").innerHTML='<div class="emu-placeholder"><h3>Could not load that game.</h3><p>Check the file type and try again.</p></div>'};document.body.appendChild(script)});
 function updateClock(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
 setInterval(updateClock,30000);updateClock();
-setTheme(localStorage.getItem("thunder-theme")||"red");
+setTheme(localStorage.getItem("thunder-theme")||"green");
 if(localStorage.getItem("thunder-reduced")==="1"){$("#reducedMotion").checked=true;document.body.classList.add("reduce-motion")}
 renderCards("#featuredGames",games.slice(0,4));renderCards("#allGames",games);renderFavorites();
 $("#bootText").textContent=jokes[Math.floor(Math.random()*jokes.length)];
