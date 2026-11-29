@@ -19,3 +19,13 @@ NOTES
 - Game cards try to open games inside the player. Some game sites block iframe embedding; use “Open in new tab” if one does not load.
 - Availability and access to third-party game sites depend on those sites and your network.
 - This project does not bypass school, workplace, or network restrictions.
+
+
+NEW IN THIS BUILD
+- Illustrated thumbnail-style game tiles (CSS artwork; no external thumbnail service required).
+- Category filter chips and search.
+- Recently played games saved in this browser.
+- Fullscreen game-frame button (when the browser and game allow it).
+- More distinctive seasonal/holiday background treatments.
+- Cookie Clicker opens its official DashNet browser version; if embedding is blocked, use Open in new tab.
+- Subway Surfers: the game card opens the 3D browser version shown in the reference screenshot. It is a third-party hosted game page, not an official SYBO Games service. If it does not appear inside the player, use “Open in new tab”.

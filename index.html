@@ -39,11 +39,16 @@
           </div>
           <div class="section-heading"><div><span class="eyebrow">PICK UP AND PLAY</span><h2>Featured games</h2></div><button class="text-btn" data-page="games">View all →</button></div>
           <div class="game-grid" id="featuredGrid"></div>
+          <div class="section-heading"><div><span class="eyebrow">YOUR HISTORY</span><h2>Recently played</h2></div></div>
+          <div class="game-grid" id="recentGrid"></div>
+          <div class="empty-state hidden" id="recentEmpty">Games you launch will show up here.</div>
         </section>
 
         <section class="page" id="page-games">
           <div class="page-heading"><div class="eyebrow">THE LIBRARY</div><h1>Games</h1><p>Pick a game to launch it.</p></div>
           <div class="toolbar"><input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off"><span id="gameCount"></span></div>
+          <p class="library-note">Some publishers only permit their browser games on specific partner sites. THUNDER does not copy or re-host copyrighted games.</p>
+          <div class="category-filters" id="categoryFilters"></div>
           <div class="game-grid" id="gamesGrid"></div>
         </section>
 
@@ -75,9 +80,9 @@
         </section>
 
         <section class="page" id="page-player">
-          <div class="player-top"><button class="secondary-btn" id="backToGames">← Back to games</button><div class="player-actions"><button class="secondary-btn" id="openExternal">Open in new tab ↗</button></div></div>
+          <div class="player-top"><button class="secondary-btn" id="backToGames">← Back to games</button><div class="player-actions"><button class="secondary-btn" id="fullscreenGame">⛶ Fullscreen</button><button class="secondary-btn" id="openExternal">Open in new tab ↗</button></div></div>
           <div class="player-title"><div><div class="eyebrow">NOW PLAYING</div><h1 id="playingTitle">Game</h1></div><button class="star-btn" id="playerFavorite" title="Toggle favorite">☆</button></div>
-          <div class="game-frame-wrap"><iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="frame-note" id="frameNote">If the game does not load here, use “Open in new tab”. Some game websites block embedded playback.</div></div>
+          <div class="game-frame-wrap"><iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay; gamepad; pointer-lock; accelerometer; gyroscope; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="frame-note" id="frameNote">If the game does not load here, use “Open in new tab”. Some game websites block embedded playback.</div></div>
         </section>
       </main>
     </div>
