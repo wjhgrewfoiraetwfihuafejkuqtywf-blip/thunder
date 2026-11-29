@@ -1,26 +1,21 @@
-THUNDER - browser-style launchpad
+THUNDER — Expanded Game Library
 
-CONTENTS
-- index.html: page layout
-- style.css: layout, colors, holiday theme palettes
-- app.js: navigation, game cards, favorites, SoundCloud embed, and holiday theme logic
+FILES
+- index.html: page structure
+- style.css: visual styling
+- app.js: navigation, game library, favorites, SoundCloud player, and themes
 
-RUNNING IT
+INSTALL / UPDATE
 1. Extract this ZIP.
-2. Open index.html in a browser to test locally.
-3. For hosting, upload the contents of this folder to your GitHub repository and deploy with your existing static hosting setup.
+2. Open your THUNDER GitHub repository on the main branch.
+3. Choose Add file > Upload files.
+4. Upload the four files in this folder directly to the repository root:
+   index.html, style.css, app.js, README.txt
+5. Commit the changes to main.
+6. Wait for your hosting provider to redeploy, then hard-refresh the site (Ctrl+F5).
 
-FEATURES
-- Home, Games, Music, Web, Favorites
-- Game links open in an embedded window when the site permits it; use "Open in new tab" if a site blocks embedding.
-- Favorites are stored in this browser using localStorage.
-- SoundCloud uses its official player embed.
-- Holiday themes can be selected from the round theme button in the top-right.
-- Automatic holiday mode uses U.S. holiday dates and seasonal defaults.
-- A manual theme selection remains active until you choose "Automatic holiday themes" again.
-
-IMPORTANT
-- No accounts, chat, proxy, or server/database setup is included.
-- Favorites and theme choice are local to the browser/device. They do not sync between devices.
-- Some games may block iframe embedding, require their own login, or change their URLs. That is controlled by the game provider.
-- This project does not bypass school/network filters or website access controls.
+NOTES
+- Favorites and theme preferences are saved in this browser only.
+- Game cards try to open games inside the player. Some game sites block iframe embedding; use “Open in new tab” if one does not load.
+- Availability and access to third-party game sites depend on those sites and your network.
+- This project does not bypass school, workplace, or network restrictions.

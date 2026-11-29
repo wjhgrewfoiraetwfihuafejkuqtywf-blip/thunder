@@ -1,64 +1,58 @@
 const games = [
-  {id:"cookie-clicker",name:"Cookie Clicker",category:"Casual",icon:"🍪",description:"Build a cookie empire one click at a time.",url:"https://orteil.dashnet.org/cookieclicker/"},
-  {id:"2048",name:"2048",category:"Casual",icon:"🔢",description:"Combine matching tiles to reach 2048.",url:"https://play2048.co/"},
-  {id:"paper-io",name:"Paper.io 2",category:"Arcade",icon:"🟦",description:"Claim territory and avoid other players.",url:"https://paper-io.com/"},
-  {id:"tetris",name:"Tetris",category:"Arcade",icon:"🧱",description:"Clear lines by fitting falling blocks.",url:"https://tetris.com/play-tetris"},
-  {id:"slither",name:"slither.io",category:"Arcade",icon:"🐍",description:"Grow your snake and avoid collisions.",url:"https://slither.io/"},
-  {id:"agar",name:"Agar.io",category:"Arcade",icon:"🔵",description:"Grow by collecting smaller cells.",url:"https://agar.io/"},
-  {id:"chess",name:"Lichess",category:"Strategy",icon:"♟️",description:"Play chess online or practice tactics.",url:"https://lichess.org/"},
-  {id:"krunker",name:"Krunker",category:"Sports",icon:"🎯",description:"Fast-paced browser FPS.",url:"https://krunker.io/"},
-  {id:"geoguessr",name:"GeoGuessr",category:"Strategy",icon:"🌍",description:"Guess where in the world you are.",url:"https://www.geoguessr.com/"},
-  {id:"wordle",name:"Wordle",category:"Casual",icon:"🟩",description:"Solve the daily five-letter word.",url:"https://www.nytimes.com/games/wordle/index.html"},
-  {id:"chesskid",name:"Chess.com",category:"Strategy",icon:"♞",description:"Play and learn chess online.",url:"https://www.chess.com/play"},
-  {id:"drift",name:"Drift Hunters",category:"Sports",icon:"🏎️",description:"Drift cars on browser tracks.",url:"https://www.drifthunters.com/"}
+  {name:"Cookie Clicker",category:"Idle",icon:"🍪",url:"https://orteil.dashnet.org/cookieclicker/"},
+  {name:"2048",category:"Puzzle",icon:"🔢",url:"https://play2048.co/"},
+  {name:"Paper.io 2",category:"Arcade",icon:"🖍️",url:"https://paper-io.com/"},
+  {name:"Tetris",category:"Puzzle",icon:"🧩",url:"https://tetris.com/play-tetris"},
+  {name:"slither.io",category:"Arcade",icon:"🐍",url:"https://slither.io/"},
+  {name:"Agar.io",category:"Arcade",icon:"🔵",url:"https://agar.io/"},
+  {name:"Lichess",category:"Board",icon:"♟️",url:"https://lichess.org/"},
+  {name:"Krunker",category:"Action",icon:"🎯",url:"https://krunker.io/"},
+  {name:"GeoGuessr",category:"Trivia",icon:"🌍",url:"https://www.geoguessr.com/"},
+  {name:"Wordle",category:"Puzzle",icon:"🔤",url:"https://www.nytimes.com/games/wordle/index.html"},
+  {name:"Chess.com",category:"Board",icon:"♞",url:"https://www.chess.com/play"},
+  {name:"Drift Hunters",category:"Racing",icon:"🏎️",url:"https://www.drifthunters.com/"},
+  {name:"Run 3",category:"Platformer",icon:"🏃",url:"https://run3.io/"},
+  {name:"Subway Surfers",category:"Runner",icon:"🚇",url:"https://poki.com/en/g/subway-surfers"},
+  {name:"Moto X3M",category:"Racing",icon:"🏍️",url:"https://www.coolmathgames.com/0-moto-x3m"},
+  {name:"Slope",category:"Arcade",icon:"🔴",url:"https://slope-game.github.io/"},
+  {name:"Geometry Dash",category:"Platformer",icon:"🟩",url:"https://geometrydash.io/"},
+  {name:"Happy Wheels",category:"Physics",icon:"🚲",url:"https://www.totaljerkface.com/happy_wheels.tjf"},
+  {name:"Fireboy and Watergirl",category:"Puzzle",icon:"🔥",url:"https://www.coolmathgames.com/0-fireboy-and-water-girl-in-the-forest-temple"},
+  {name:"Vex 7",category:"Platformer",icon:"🥷",url:"https://www.coolmathgames.com/0-vex-7"},
+  {name:"Basketball Stars",category:"Sports",icon:"🏀",url:"https://www.basketball-stars.com/"},
+  {name:"Friday Night Funkin'",category:"Rhythm",icon:"🎤",url:"https://www.newgrounds.com/portal/view/770371"},
+  {name:"Retro Bowl",category:"Sports",icon:"🏈",url:"https://retrobowl.me/"},
+  {name:"Getaway Shootout",category:"Action",icon:"💨",url:"https://www.coolmathgames.com/0-getaway-shootout"},
+  {name:"Chess",category:"Board",icon:"♟",url:"https://www.chess.org/"},
+  {name:"Little Alchemy 2",category:"Puzzle",icon:"⚗️",url:"https://littlealchemy2.com/"},
+  {name:"Townscaper",category:"Creative",icon:"🏘️",url:"https://oskarstalberg.com/Townscaper/"},
+  {name:"Doodle Jump",category:"Arcade",icon:"🪂",url:"https://www.coolmathgames.com/0-doodle-jump"},
+  {name:"World's Hardest Game",category:"Challenge",icon:"🟥",url:"https://www.coolmathgames.com/0-worlds-hardest-game"}
 ];
-const shortcuts=[["YouTube","https://www.youtube.com/","▶"],["Google","https://www.google.com/","G"],["Wikipedia","https://www.wikipedia.org/","W"],["SoundCloud","https://soundcloud.com/","♫"],["Twitch","https://www.twitch.tv/","▣"],["Reddit","https://www.reddit.com/","r"],["GitHub","https://github.com/","⌘"],["Coolmath Games","https://www.coolmathgames.com/","∑"]];
-const $=s=>document.querySelector(s);
-const favorites=new Set(JSON.parse(localStorage.getItem("thunder-favorites")||"[]"));
-function saveFavorites(){localStorage.setItem("thunder-favorites",JSON.stringify([...favorites]));}
-function navigate(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${page}`));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo(0,0);}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
-function gameCard(g){return `<article class="game-card"><div class="game-top"><div class="game-icon">${g.icon}</div><button class="favorite-button ${favorites.has(g.id)?"saved":""}" data-fav="${g.id}" aria-label="Toggle favorite">${favorites.has(g.id)?"★":"☆"}</button></div><h3>${g.name}</h3><p>${g.description}</p><div class="game-meta"><span class="tag">${g.category}</span><button class="play-button" data-play="${g.id}">Open game ↗</button></div></article>`;}
-function renderGames(){const q=($("#game-search")?.value||"").toLowerCase(),cat=$("#game-category")?.value||"all";const list=games.filter(g=>(g.name+" "+g.description).toLowerCase().includes(q)&&(cat==="all"||g.category===cat));$("#games-grid").innerHTML=list.map(gameCard).join("")||'<div class="no-results">No games found.</div>';$("#game-count").textContent=`${list.length} games`;$("#home-games").innerHTML=games.slice(0,3).map(gameCard).join("");const fav=games.filter(g=>favorites.has(g.id));$("#favorites-grid").innerHTML=fav.map(gameCard).join("");$("#favorites-empty").hidden=fav.length>0;}
-function openGame(id){const g=games.find(x=>x.id===id);if(!g)return;$("#modal-title").textContent=g.name;$("#modal-subtitle").textContent="If embedding is blocked, open the game in a new tab.";$("#game-frame").src=g.url;$("#open-external").onclick=()=>window.open(g.url,"_blank","noopener");$("#game-modal").hidden=false;}
-document.addEventListener("click",e=>{const fav=e.target.closest("[data-fav]");if(fav){const id=fav.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);saveFavorites();renderGames();return;}const play=e.target.closest("[data-play]");if(play)openGame(play.dataset.play);});
-$("#close-modal").addEventListener("click",()=>{$("#game-modal").hidden=true;$("#game-frame").src="about:blank";});
-$("#game-modal").addEventListener("click",e=>{if(e.target.id==="game-modal")$("#close-modal").click();});
-$("#game-search").addEventListener("input",renderGames);$("#game-category").addEventListener("change",renderGames);
-$("#home-search").addEventListener("input",e=>{if(e.target.value){navigate("games");$("#game-search").value=e.target.value;renderGames();}});
-$("#address-form").addEventListener("submit",e=>{e.preventDefault();openAddress($("#address-input").value);});
-function openAddress(value){let v=value.trim();if(!v)return;if(!/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(v)){if(v.includes(".")&&!v.includes(" "))v="https://"+v;else v="https://www.google.com/search?q="+encodeURIComponent(v);}window.open(v,"_blank","noopener");}
-$("#custom-url-form").addEventListener("submit",e=>{e.preventDefault();openAddress($("#custom-url").value);});
-$("#web-grid").innerHTML=shortcuts.map(([name,url,icon])=>`<a class="web-link" href="${url}" target="_blank" rel="noopener"><span>${icon}</span>${name} ↗</a>`).join("");
-$("#soundcloud-form").addEventListener("submit",e=>{e.preventDefault();const url=$("#soundcloud-url").value.trim();if(!url)return;const player=$("#soundcloud-player");if(!/^https?:\/\/(www\.)?soundcloud\.com\//i.test(url)){player.textContent="Please enter a valid SoundCloud URL.";return;}player.innerHTML=`<iframe title="SoundCloud player" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&visual=true"></iframe>`;});
-/* Holiday date helpers: dates are calculated in the visitor's local calendar year. */
-function nthWeekday(year,month,weekday,n){const d=new Date(year,month,1);return 1+((weekday-d.getDay()+7)%7)+(n-1)*7;}
-function lastWeekday(year,month,weekday){const d=new Date(year,month+1,0);return d.getDate()-((d.getDay()-weekday+7)%7);}
-function easterDate(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(y,month-1,day);}
-function sameMD(d,m,day){return d.getMonth()===m-1&&d.getDate()===day;}
-function automaticTheme(now=new Date()){
- const y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate();
- const date=(month,day)=>sameMD(now,month,day);
- if(date(1,1)||date(12,31))return"newyear";
- if(date(2,14))return"valentines";
- if(date(3,17))return"stpatricks";
- if(date(4,1))return"aprilfools";
- if(date(4,22))return"earth";
- const easter=easterDate(y);if(Math.abs(now-easter)<86400000)return"easter";
- if(date(5,lastWeekday(y,4,1)))return"memorial";
- if(date(7,4))return"july4";
- if(date(9,nthWeekday(y,8,1,1)))return"labor";
- if(date(10,31))return"halloween";
- if(date(11,11))return"veterans";
- if(date(11,nthWeekday(y,10,4,4)))return"thanksgiving";
- if(date(12,25))return"christmas";
- if(m>=6&&m<=8)return"summer";
- if(m===12||m<=2)return"winter";
- return"default";
-}
-const descriptions={default:"THUNDER's dark graphite and electric-blue theme.",halloween:"Black, burnt orange and purple with spooky seasonal accents.",christmas:"Evergreen, red and gold with winter details.",newyear:"Midnight blue, silver and gold.",stpatricks:"Deep green and gold.",valentines:"Burgundy, pink and red.",easter:"Soft violet and spring teal.",july4:"Midnight blue with red, white and blue accents.",thanksgiving:"Warm amber, brown and autumn tones.",memorial:"Navy, red and muted blue.",labor:"Graphite with warm amber accents.",veterans:"Navy, red and muted blue.",earth:"Forest green and ocean blue.",aprilfools:"Playful violet and teal.",summer:"Warm golden and turquoise.",winter:"Icy blue and deep navy."};
-function setTheme(theme){document.body.dataset.theme=theme;$("#theme-description").textContent=descriptions[theme]||descriptions.default;localStorage.setItem("thunder-theme",theme);}
-function applyTheme(){const saved=localStorage.getItem("thunder-theme")||"auto";const theme=saved==="auto"?automaticTheme():saved;document.body.dataset.theme=theme;$("#theme-select").value=saved;$("#theme-description").textContent=descriptions[theme]||descriptions.default;}
-$("#theme-button").addEventListener("click",()=>$("#theme-panel").hidden=false);$("#close-themes").addEventListener("click",()=>$("#theme-panel").hidden=true);$("#theme-panel").addEventListener("click",e=>{if(e.target.id==="theme-panel")$("#theme-panel").hidden=true;});
-$("#theme-select").addEventListener("change",e=>{const mode=e.target.value;localStorage.setItem("thunder-theme",mode);const theme=mode==="auto"?automaticTheme():mode;document.body.dataset.theme=theme;$("#theme-description").textContent=descriptions[theme]||descriptions.default;});
-renderGames();applyTheme();
+
+const $ = s => document.querySelector(s);
+const favorites = new Set(JSON.parse(localStorage.getItem("thunderFavorites") || "[]"));
+let currentGame = null;
+const themes = ["Default","Halloween","Christmas","New Year's","St. Patrick's Day","Valentine's Day","Easter","Fourth of July","Thanksgiving","Memorial Day","Labor Day","Veterans Day","Earth Day","April Fools'","Summer","Winter"];
+const themeColors = {"Default":"#5b9cff","Halloween":"#ff8a3d","Christmas":"#43c98b","New Year's":"#b99aff","St. Patrick's Day":"#48cf83","Valentine's Day":"#ff6d9c","Easter":"#c69bff","Fourth of July":"#6c9fff","Thanksgiving":"#d69a4d","Memorial Day":"#6c9fff","Labor Day":"#e6a65b","Veterans Day":"#8da4b7","Earth Day":"#4acb9b","April Fools'":"#f2c94c","Summer":"#f4b84d","Winter":"#9bd9ff"};
+function saveFavorites(){localStorage.setItem("thunderFavorites",JSON.stringify([...favorites]));}
+function gameCard(g){const saved=favorites.has(g.name);return `<article class="game-card"><div class="game-icon">${g.icon}</div><div class="game-info"><h3>${g.name}</h3><p>${g.category}</p></div><button class="star-btn ${saved?"saved":""}" data-fav="${g.name}" title="Favorite">${saved?"★":"☆"}</button><button class="play-btn" data-play="${g.name}">Play</button></article>`;}
+function renderGames(){const q=($("#gameSearch")?.value||"").toLowerCase();const filtered=games.filter(g=>(g.name+" "+g.category).toLowerCase().includes(q));$("#gamesGrid").innerHTML=filtered.map(gameCard).join("");$("#gameCount").textContent=`${filtered.length} GAMES`;$("#featuredGrid").innerHTML=games.slice(0,6).map(gameCard).join("");const fav=games.filter(g=>favorites.has(g.name));$("#favoritesGrid").innerHTML=fav.map(gameCard).join("");$("#favoritesEmpty").classList.toggle("hidden",fav.length>0);}
+function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));const target=$("#page-"+page);if(target)target.classList.add("active");document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#addressText").textContent="thunder://"+page;window.scrollTo(0,0);}
+function playGame(name){const g=games.find(x=>x.name===name);if(!g)return;currentGame=g;$("#playingTitle").textContent=g.name;$("#gameFrame").src=g.url;$("#openExternal").onclick=()=>window.open(g.url,"_blank","noopener");$("#playerFavorite").textContent=favorites.has(g.name)?"★":"☆";$("#playerFavorite").classList.toggle("saved",favorites.has(g.name));showPage("player");}
+function toggleFavorite(name){favorites.has(name)?favorites.delete(name):favorites.add(name);saveFavorites();renderGames();if(currentGame?.name===name){$("#playerFavorite").textContent=favorites.has(name)?"★":"☆";$("#playerFavorite").classList.toggle("saved",favorites.has(name));}}
+document.addEventListener("click",e=>{const page=e.target.closest("[data-page]");if(page){e.preventDefault();showPage(page.dataset.page);}const play=e.target.closest("[data-play]");if(play)playGame(play.dataset.play);const fav=e.target.closest("[data-fav]");if(fav)toggleFavorite(fav.dataset.fav);});
+$("#gameSearch").addEventListener("input",renderGames);
+$("#backToGames").addEventListener("click",()=>showPage("games"));
+$("#playerFavorite").addEventListener("click",()=>currentGame&&toggleFavorite(currentGame.name));
+$("#loadSoundcloud").addEventListener("click",()=>{const raw=$("#soundcloudUrl").value.trim();if(!/^https?:\/\/(www\.)?soundcloud\.com\//i.test(raw)){alert("Paste a valid SoundCloud track or playlist URL.");return;}const src="https://w.soundcloud.com/player/?url="+encodeURIComponent(raw)+"&color=%235b9cff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&visual=true";$("#soundcloudPlayer").innerHTML=`<iframe title="SoundCloud player" scrolling="no" allow="autoplay" src="${src}"></iframe>`;});
+function holidayTheme(){const d=new Date(),m=d.getMonth()+1,day=d.getDate();if(m===10&&day>=15)return"Halloween";if(m===12)return"Christmas";if(m===1&&day<=2)return"New Year's";if(m===3&&day>=10&&day<=18)return"St. Patrick's Day";if(m===2&&day>=10&&day<=15)return"Valentine's Day";if(m===7&&day<=5)return"Fourth of July";if(m===11&&day>=20&&day<=30)return"Thanksgiving";if(m===4&&day>=18&&day<=24)return"Earth Day";if(m>=6&&m<=8)return"Summer";if(m===12||m<=2)return"Winter";return"Default";}
+function applyTheme(name){document.documentElement.style.setProperty("--accent",themeColors[name]||themeColors.Default);document.documentElement.style.setProperty("--accent2",themeColors[name]||themeColors.Default);localStorage.setItem("thunderTheme",name);document.querySelectorAll(".theme-choice").forEach(b=>b.classList.toggle("active",b.dataset.theme===name));}
+function buildThemes(){const saved=localStorage.getItem("thunderTheme")||"Default";$("#themeList").innerHTML=themes.map(t=>`<button class="theme-choice ${t===saved?"active":""}" data-theme="${t}">${t}</button>`).join("");$("#autoTheme").checked=localStorage.getItem("thunderAutoTheme")!=="false";applyTheme($("#autoTheme").checked?holidayTheme():saved);}
+$("#themeButton").addEventListener("click",()=>$("#themeModal").classList.remove("hidden"));
+$("#closeTheme").addEventListener("click",()=>$("#themeModal").classList.add("hidden"));
+$("#themeModal").addEventListener("click",e=>{if(e.target.id==="themeModal")$("#themeModal").classList.add("hidden");});
+$("#themeList").addEventListener("click",e=>{const b=e.target.closest("[data-theme]");if(!b)return;$("#autoTheme").checked=false;localStorage.setItem("thunderAutoTheme","false");applyTheme(b.dataset.theme);});
+$("#autoTheme").addEventListener("change",()=>{localStorage.setItem("thunderAutoTheme",String($("#autoTheme").checked));applyTheme($("#autoTheme").checked?holidayTheme():(localStorage.getItem("thunderTheme")||"Default"));});
+$("#clockLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}).toUpperCase();
+renderGames();buildThemes();

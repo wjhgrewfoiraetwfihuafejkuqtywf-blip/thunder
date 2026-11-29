@@ -3,121 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b111b">
+  <meta name="theme-color" content="#0b0d12">
   <title>THUNDER</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" data-page="home" aria-label="THUNDER home">
-        <span class="brand-mark">ϟ</span><span>THUNDER</span>
-      </a>
-      <form class="address-form" id="address-form">
-        <span class="search-icon">⌕</span>
-        <input id="address-input" autocomplete="off" placeholder="Search games or enter a website">
-        <button aria-label="Go" type="submit">↵</button>
-      </form>
-      <button class="icon-button" id="theme-button" title="Themes and appearance" aria-label="Themes">◐</button>
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">T</span><span>THUNDER</span></a>
+      <div class="address"><span class="status-dot"></span><span id="addressText">thunder://home</span></div>
+      <button class="icon-btn" id="themeButton" title="Change theme" aria-label="Change theme">◐</button>
     </header>
 
-    <main>
-      <section class="page active" id="page-home">
-        <div class="home-head">
-          <div class="eyebrow">BROWSER LAUNCHPAD</div>
-          <h1>THUNDER</h1>
-          <div class="home-search">
-            <span>⌕</span><input id="home-search" placeholder="Search games and shortcuts">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-label">LIBRARY</div>
+        <button class="nav-link active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-page="games"><span>▣</span> Games</button>
+        <button class="nav-link" data-page="music"><span>♫</span> Music</button>
+        <button class="nav-link" data-page="web"><span>◎</span> Web</button>
+        <button class="nav-link" data-page="favorites"><span>★</span> Favorites</button>
+        <div class="sidebar-bottom"><span class="status-dot"></span> THUNDER is ready</div>
+      </aside>
+
+      <main class="main-content">
+        <section class="page active" id="page-home">
+          <div class="hero">
+            <div class="eyebrow">YOUR LAUNCHPAD</div>
+            <h1>THUNDER<span class="accent">.</span></h1>
+            <p>Games, music, and the web in one place.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-page="games">Browse games <span>→</span></button>
+              <button class="secondary-btn" data-page="favorites">Your favorites</button>
+            </div>
           </div>
-        </div>
-        <div class="section-title"><h2>Shortcuts</h2><span>QUICK ACCESS</span></div>
-        <div class="shortcut-grid">
-          <button class="shortcut" data-page="games"><span class="shortcut-icon blue">▣</span><b>Games</b></button>
-          <button class="shortcut" data-page="music"><span class="shortcut-icon violet">♫</span><b>Music</b></button>
-          <button class="shortcut" data-page="web"><span class="shortcut-icon teal">◎</span><b>Web</b></button>
-          <button class="shortcut" data-page="favorites"><span class="shortcut-icon gold">☆</span><b>Favorites</b></button>
-        </div>
-        <div class="section-title"><h2>Featured games</h2><button class="text-button" data-page="games">View all</button></div>
-        <div class="game-grid" id="home-games"></div>
-      </section>
+          <div class="section-heading"><div><span class="eyebrow">PICK UP AND PLAY</span><h2>Featured games</h2></div><button class="text-btn" data-page="games">View all →</button></div>
+          <div class="game-grid" id="featuredGrid"></div>
+        </section>
 
-      <section class="page" id="page-games">
-        <div class="page-heading"><div><div class="eyebrow">LIBRARY</div><h1>Games</h1></div><span id="game-count" class="muted"></span></div>
-        <div class="filter-row"><input id="game-search" class="field" placeholder="Find a game..."><select id="game-category" class="field"><option value="all">All categories</option><option>Arcade</option><option>Strategy</option><option>Casual</option><option>Sports</option></select></div>
-        <div class="game-grid" id="games-grid"></div>
-      </section>
+        <section class="page" id="page-games">
+          <div class="page-heading"><div class="eyebrow">THE LIBRARY</div><h1>Games</h1><p>Pick a game to launch it.</p></div>
+          <div class="toolbar"><input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off"><span id="gameCount"></span></div>
+          <div class="game-grid" id="gamesGrid"></div>
+        </section>
 
-      <section class="page" id="page-music">
-        <div class="page-heading"><div><div class="eyebrow">LISTEN</div><h1>Music</h1></div></div>
-        <div class="music-panel">
-          <div class="music-symbol">♫</div>
-          <div><h2>SoundCloud</h2><p>Search for a track or paste a SoundCloud link to play it here.</p></div>
-        </div>
-        <form id="soundcloud-form" class="inline-form"><input id="soundcloud-url" class="field" type="url" placeholder="Paste a SoundCloud track or playlist URL"><button class="primary-button">Load embed</button></form>
-        <div id="soundcloud-player" class="embed-placeholder">SoundCloud player will appear here.</div>
-        <p class="small-note">Music playback is provided by SoundCloud's official embed. Availability depends on the track's sharing settings.</p>
-      </section>
+        <section class="page" id="page-music">
+          <div class="page-heading"><div class="eyebrow">LISTEN</div><h1>Music</h1><p>Play a SoundCloud track or playlist.</p></div>
+          <div class="music-panel">
+            <label for="soundcloudUrl">SoundCloud URL</label>
+            <div class="input-row"><input id="soundcloudUrl" type="url" placeholder="Paste a SoundCloud track or playlist link"><button class="primary-btn" id="loadSoundcloud">Load player</button></div>
+            <div class="embed-wrap" id="soundcloudPlayer"><div class="empty-state">Your SoundCloud player will appear here.</div></div>
+          </div>
+        </section>
 
-      <section class="page" id="page-web">
-        <div class="page-heading"><div><div class="eyebrow">BROWSE</div><h1>Web</h1></div></div>
-        <p class="muted">Open a website in a new tab. Some websites do not allow embedding inside other sites.</p>
-        <div class="web-grid" id="web-grid"></div>
-        <form id="custom-url-form" class="inline-form"><input id="custom-url" class="field" placeholder="Enter a website address"><button class="primary-button">Open website</button></form>
-      </section>
+        <section class="page" id="page-web">
+          <div class="page-heading"><div class="eyebrow">EXPLORE</div><h1>Web</h1><p>Quick links to popular sites.</p></div>
+          <div class="web-grid">
+            <a class="web-card" href="https://www.google.com" target="_blank" rel="noopener">Google <span>↗</span></a>
+            <a class="web-card" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube <span>↗</span></a>
+            <a class="web-card" href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia <span>↗</span></a>
+            <a class="web-card" href="https://www.coolmathgames.com" target="_blank" rel="noopener">Coolmath Games <span>↗</span></a>
+            <a class="web-card" href="https://itch.io" target="_blank" rel="noopener">itch.io <span>↗</span></a>
+            <a class="web-card" href="https://www.newgrounds.com" target="_blank" rel="noopener">Newgrounds <span>↗</span></a>
+          </div>
+        </section>
 
-      <section class="page" id="page-favorites">
-        <div class="page-heading"><div><div class="eyebrow">SAVED</div><h1>Favorites</h1></div></div>
-        <div class="game-grid" id="favorites-grid"></div>
-        <p class="empty-state" id="favorites-empty">No favorites yet. Use the ☆ button on a game to save it here.</p>
-      </section>
-    </main>
+        <section class="page" id="page-favorites">
+          <div class="page-heading"><div class="eyebrow">SAVED LOCALLY</div><h1>Favorites</h1><p>Your saved games on this browser.</p></div>
+          <div class="game-grid" id="favoritesGrid"></div>
+          <div class="empty-state hidden" id="favoritesEmpty">No favorites yet. Open Games and tap the star on a game.</div>
+        </section>
 
-    <nav class="dock" aria-label="Main navigation">
-      <button class="dock-item active" data-page="home"><span>⌂</span>Home</button>
-      <button class="dock-item" data-page="games"><span>▣</span>Games</button>
-      <button class="dock-item" data-page="music"><span>♫</span>Music</button>
-      <button class="dock-item" data-page="web"><span>◎</span>Web</button>
-      <button class="dock-item" data-page="favorites"><span>☆</span>Favorites</button>
-    </nav>
+        <section class="page" id="page-player">
+          <div class="player-top"><button class="secondary-btn" id="backToGames">← Back to games</button><div class="player-actions"><button class="secondary-btn" id="openExternal">Open in new tab ↗</button></div></div>
+          <div class="player-title"><div><div class="eyebrow">NOW PLAYING</div><h1 id="playingTitle">Game</h1></div><button class="star-btn" id="playerFavorite" title="Toggle favorite">☆</button></div>
+          <div class="game-frame-wrap"><iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="frame-note" id="frameNote">If the game does not load here, use “Open in new tab”. Some game websites block embedded playback.</div></div>
+        </section>
+      </main>
+    </div>
+    <footer class="dock"><span>THUNDER</span><span class="dock-separator"></span><span>Game library</span><span class="dock-spacer"></span><span id="clockLabel">READY</span></footer>
   </div>
 
-  <div class="modal-backdrop" id="game-modal" hidden>
-    <div class="game-modal">
-      <div class="modal-bar"><div><b id="modal-title">Game</b><span id="modal-subtitle">Embedded game</span></div><div class="modal-actions"><button id="open-external" class="text-button">Open in new tab ↗</button><button id="close-modal" class="icon-button" aria-label="Close">✕</button></div></div>
-      <iframe id="game-frame" title="Game window" allow="fullscreen; autoplay; gamepad" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <div class="frame-help">If the game does not load, the website may block embedding. Use “Open in new tab” instead.</div>
+  <div class="modal hidden" id="themeModal" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
+    <div class="modal-card">
+      <div class="modal-head"><div><div class="eyebrow">MAKE IT YOURS</div><h2 id="themeTitle">Appearance</h2></div><button class="icon-btn" id="closeTheme" aria-label="Close">×</button></div>
+      <label class="auto-theme"><input type="checkbox" id="autoTheme" checked> Automatically use seasonal themes</label>
+      <div class="theme-list" id="themeList"></div>
     </div>
   </div>
-
-  <div class="theme-backdrop" id="theme-panel" hidden>
-    <aside class="theme-drawer">
-      <div class="drawer-head"><div><div class="eyebrow">APPEARANCE</div><h2>Themes</h2></div><button class="icon-button" id="close-themes">✕</button></div>
-      <p class="muted">Choose a theme or let THUNDER switch automatically for holidays.</p>
-      <label class="theme-select-label" for="theme-select">Theme mode</label>
-      <select id="theme-select" class="field">
-        <option value="auto">Automatic holiday themes</option>
-        <option value="default">THUNDER default</option>
-        <option value="halloween">Halloween</option>
-        <option value="christmas">Christmas</option>
-        <option value="newyear">New Year's</option>
-        <option value="stpatricks">St. Patrick's Day</option>
-        <option value="valentines">Valentine's Day</option>
-        <option value="easter">Easter</option>
-        <option value="july4">Fourth of July</option>
-        <option value="thanksgiving">Thanksgiving</option>
-        <option value="memorial">Memorial Day</option>
-        <option value="labor">Labor Day</option>
-        <option value="veterans">Veterans Day</option>
-        <option value="earth">Earth Day</option>
-        <option value="aprilfools">April Fools' Day</option>
-        <option value="summer">Summer</option>
-        <option value="winter">Winter</option>
-      </select>
-      <div class="theme-preview" id="theme-description">THUNDER's dark graphite and electric-blue theme.</div>
-      <p class="small-note">Automatic mode uses U.S. holiday dates. Manual selection stays active until you switch back to Automatic.</p>
-    </aside>
-  </div>
-
   <script src="app.js"></script>
 </body>
 </html>
