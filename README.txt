@@ -28,4 +28,9 @@ NEW IN THIS BUILD
 - Fullscreen game-frame button (when the browser and game allow it).
 - More distinctive seasonal/holiday background treatments.
 - Cookie Clicker opens its official DashNet browser version; if embedding is blocked, use Open in new tab.
-- Subway Surfers: the game card opens the 3D browser version shown in the reference screenshot. It is a third-party hosted game page, not an official SYBO Games service. If it does not appear inside the player, use “Open in new tab”.
+- Subway Surfers Web (Fan-made): this card opens an independently hosted, open-source Subway Surfers-inspired WebGL runner. It is not the official SYBO game. The upstream project lists an MIT license; its demo is hosted by the project author at https://subway-surfers-web.vercel.app/.
+
+
+LATEST UPDATE
+- Subway Surfers now points to the direct game folder URL, not the Frogies Arcade player page. The game files remain hosted by that external site.
+- Cookie Clicker opens the original DashNet game in a new tab. This avoids third-party iframe restrictions and keeps the authentic game and its save behavior.

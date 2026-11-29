@@ -12,7 +12,7 @@ const games = [
   {name:"Chess.com",category:"Board",icon:"♞",url:"https://www.chess.com/play"},
   {name:"Drift Hunters",category:"Racing",icon:"🏎️",url:"https://www.drifthunters.com/"},
   {name:"Run 3",category:"Platformer",icon:"🏃",url:"https://run3.io/"},
-  {name:"Subway Surfers",category:"Runner",icon:"🚇",url:"https://frogiesarcade.net/iframe.html"},
+  {name:"Subway Surfers",category:"Runner",icon:"🚇",url:"https://frogiesarcade.net/cdn/projects/subway-surfers/"},
   {name:"Moto X3M",category:"Racing",icon:"🏍️",url:"https://www.coolmathgames.com/0-moto-x3m"},
   {name:"Slope",category:"Arcade",icon:"🔴",url:"https://slope-game.github.io/"},
   {name:"Geometry Dash",category:"Platformer",icon:"🟩",url:"https://geometrydash.io/"},
@@ -72,6 +72,16 @@ function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classLis
 function playGame(name){
   const g=games.find(x=>x.name===name);if(!g)return;
   if(g.officialUrl){alert(g.note+"\n\nTHUNDER can link to the official information page, but cannot provide a non-Poki embedded browser copy.");window.open(g.officialUrl,"_blank","noopener");return;}
+  // Cookie Clicker is launched on its original DashNet page so its full game,
+  // scripts, saving, and input work without iframe restrictions.
+  if(g.name==="Cookie Clicker"){
+    currentGame=g;
+    recentGames.splice(recentGames.indexOf(g.name),1);recentGames.unshift(g.name);recentGames.splice(8);
+    localStorage.setItem("thunderRecent",JSON.stringify(recentGames));
+    renderGames();
+    window.open("https://orteil.dashnet.org/cookieclicker/","_blank","noopener");
+    return;
+  }
   currentGame=g;
   const direct=g.name==="Cookie Clicker"?"https://orteil.dashnet.org/cookieclicker/":g.url;
   recentGames.splice(recentGames.indexOf(g.name),1);recentGames.unshift(g.name);recentGames.splice(8);
